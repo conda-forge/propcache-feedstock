@@ -10,7 +10,12 @@ source:
   sha256: ff6b113f50bc066a698db5d944d2c6dc7507168dd3341e255a8892fd0715a558
 
 build:
-  number: 3
+  number: 4
+  force_use_keys:
+    # one CI job per python variant, otherwise conda-build merges cp314 and cp314t
+    - python
+    - use_noarch
+    - is_freethreading
   noarch: python  # [use_noarch]
   track_features:   # [use_noarch]
     - propcache_no_compile  # [use_noarch]
